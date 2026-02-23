@@ -140,9 +140,9 @@ class CreateAdminUser(graphene.Mutation):
         public_usr.save()
         with schema_context(schema_name):
             usr = ExtendUser.objects.create(email= input.email, username=input.username, role= 'Admin', first_name= input.firstname, last_name= input.lastname, is_active=input.active, is_staff=True)
-            print("create user id to verify mail", usr.id )
+            print("create user id to verify mail", public_usr.id )
             subject = 'Verify Your Email for Aavanam-Document-Viewer'
-            verification_link = f'http://localhost:3005/auth/verify-email/{input.email}/{usr.id}/{timestamp}/'  # Replace with your actual verification link
+            verification_link = f'http://localhost:3005/auth/verify-email/{input.email}/{public_usr.id}/{timestamp}/'  # Replace with your actual verification link
             button_text = 'Verify Email' 
             message = f"""
             <html>

@@ -45,11 +45,11 @@ DATABASES = {
         # 'ENGINE': 'django.db.backends.postgresql_psycopg2',
         # 'NAME': BASE_DIR / 'db.sqlite3',
         'ENGINE': 'django_tenants.postgresql_backend',
-        'NAME': 'adv_table_extraction', 
+        'NAME': 'invoicedb', 
         'USER': 'postgres', 
         'PASSWORD': 'postgres',
         'HOST': '127.0.0.1', 
-        'PORT': '5432',
+        'PORT': '5433',
 
     }    
 }
@@ -284,7 +284,7 @@ EMAIL_HOST_PASSWORD = 'qbqkpzocsohdlutz'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 # FRONTEND_LOCATION =  os.environ.get( "FRONTEND_LOCATION","../../frontend/adv-metronic/example/public/")
-FRONTEND_LOCATION=os.environ.get("FRONTEND_LOCATION", "../../frontend/adv-document-extraction-latest-frontend/example/public")
+FRONTEND_LOCATION=os.environ.get("FRONTEND_LOCATION", "../../frontend/adv-table-extraction-frontend/example/public/")
 LEGAL_FRONTEND_LOCATION=os.environ.get("LEGAL_FRONTEND_LOCATION","../../frontend/adv-metronic/example/public/legal_office")
 # FRONTEND_LOCATION = os.environ.get( "FRONTEND_LOCATION", "/home/prem/metronic/metronic-adv/example/public/")
 FILE_LOCATION = os.environ.get("FILE_LOCATION", "../ProjectFiles")
@@ -292,4 +292,4 @@ FILE_BAR = os.environ.get("FILE_BAR", "")
 CHANGE_DIR = os.environ.get("CHANGE_DIR", "../../")
 # CHANGE_DIR = os.environ.get("CHANGE_DIR", "../../../")
 
-MODEL_PATH="D:/sudheer/ADV_COTRACT/backend/adv-django/Fine_tune_model_articus-20250319T100002Z-001/Fine_tune_model_articus"
+MODEL_PATH="D:/ADV2026/ContractDocument/backend/advcontract/Fine_tune_model_articus-20250319T100002Z-001/Fine_tune_model_articus"

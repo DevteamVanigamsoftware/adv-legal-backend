@@ -2226,8 +2226,8 @@ def parseJsonFiles(jsonData, name, date_format, fieldArr):
     dest = f.viewer_path
     pdf_name = f.file_name
     
-    # destination_folder = os.path.join(CHANGE_DIR, dest)
-    destination_folder=dest
+    destination_folder = os.path.join(CHANGE_DIR, dest)
+    # destination_folder=dest
     
     file_name = os.path.basename(source)
 
