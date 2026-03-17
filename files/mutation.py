@@ -20,6 +20,7 @@ from aavanam.settings import FRONTEND_LOCATION
 import posixpath
 from users.models import ExtendUser
 from projects.types import UserProjectType
+from legal.models import LegalFile, UserLegalCases
 
 class FilesInput(graphene.InputObjectType):
     fileId = graphene.String(required=True)
@@ -531,11 +532,11 @@ class UserAssignedMutation(graphene.Mutation):
         a_user = ExtendUser.objects.get(pk=pk)
         for file_id in file_ids:
             _, raw_pk = Node.from_global_id(file_id)
-            project_file = ProjectFile.objects.get(pk=raw_pk)
+            project_file = LegalFile.objects.get(pk=raw_pk)
             print("project_file", project_file)
             project_id = project_file.project
 
-            user_project, created = UserProject.objects.get_or_create(file=project_file, project=project_id)
+            user_project, created = UserLegalCases.objects.get_or_create(file=project_file, project=project_id)
             if not created:
                 # Update the user
                 user_project.user = a_user

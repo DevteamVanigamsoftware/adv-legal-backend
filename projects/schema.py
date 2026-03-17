@@ -60,12 +60,12 @@ class ProjectQueries(object):
     assign_project_userid = DjangoFilterConnectionField(UserProjectType, id= graphene.String(), searchValue=graphene.String(), orderBy=graphene.List(of_type=graphene.String),  first=graphene.Int(), skip=graphene.Int())
     reviewed_projects = graphene.List(ProjectsType, userid=graphene.String(required=True))
     summary = graphene.List(SummaryType)
-    review_user_detail = DjangoFilterConnectionField(UserProjectType, project_id = graphene.String())
+    # review_user_detail = DjangoFilterConnectionField(UserProjectType, project_id = graphene.String())
 
-    def resolve_review_user_detail(self, info, project_id):
-        _, raw_pk = Node.from_global_id(project_id)
-        qs = UserProject.objects.filter(project = raw_pk).filter(user__role='Reviewer')
-        return qs
+    # def resolve_review_user_detail(self, info, project_id):
+    #     _, raw_pk = Node.from_global_id(project_id)
+    #     qs = UserProject.objects.filter(project = raw_pk).filter(user__role='Reviewer')
+    #     return qs
 
     def resolve_summary(self, info):
         summary = Summary.objects.first()

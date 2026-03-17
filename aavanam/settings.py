@@ -45,7 +45,7 @@ DATABASES = {
         # 'ENGINE': 'django.db.backends.postgresql_psycopg2',
         # 'NAME': BASE_DIR / 'db.sqlite3',
         'ENGINE': 'django_tenants.postgresql_backend',
-        'NAME': 'invoicedb', 
+        'NAME': 'legaldb', 
         'USER': 'postgres', 
         'PASSWORD': 'postgres',
         'HOST': '127.0.0.1', 
@@ -98,7 +98,8 @@ TENANT_APPS = [
     'files',
     'setting',
     'django_celery_beat',
-    "repository"
+    "repository",
+    "legal",
 ]
 
 INSTALLED_APPS = list(SHARED_APPS) + [
@@ -180,6 +181,7 @@ CORS_ORIGIN_WHITELIST = (
   'http://localhost:3011',
   'http://localhost:3003',
   'http://localhost:3005',
+  'http://192.168.0.105:3005',
   
 )
 
@@ -284,8 +286,8 @@ EMAIL_HOST_PASSWORD = 'qbqkpzocsohdlutz'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 # FRONTEND_LOCATION =  os.environ.get( "FRONTEND_LOCATION","../../frontend/adv-metronic/example/public/")
-FRONTEND_LOCATION=os.environ.get("FRONTEND_LOCATION", "../../frontend/adv-table-extraction-frontend/example/public/")
-LEGAL_FRONTEND_LOCATION=os.environ.get("LEGAL_FRONTEND_LOCATION","../../frontend/adv-metronic/example/public/legal_office")
+FRONTEND_LOCATION=os.environ.get("FRONTEND_LOCATION", "../../frontend/adv-legal-extraction-frontend/example/public/")
+LEGAL_FRONTEND_LOCATION=os.environ.get("LEGAL_FRONTEND_LOCATION","../../frontend/adv-legal-extraction-frontend/example/public/legal_office")
 # FRONTEND_LOCATION = os.environ.get( "FRONTEND_LOCATION", "/home/prem/metronic/metronic-adv/example/public/")
 FILE_LOCATION = os.environ.get("FILE_LOCATION", "../ProjectFiles")
 FILE_BAR = os.environ.get("FILE_BAR", "")

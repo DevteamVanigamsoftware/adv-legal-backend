@@ -14,10 +14,11 @@ from .models import (
 from users.schema import UserType
 from users.models import ExtendUser
 from .mutation import ProjectsType
+from legal.models import UserLegalCases
 
 class UserProjectType(DjangoObjectType):
     class Meta:
-        model = UserProject
+        model = UserLegalCases
         filter_fields = {
             # 'project_id': ['exact', 'icontains'],
         }

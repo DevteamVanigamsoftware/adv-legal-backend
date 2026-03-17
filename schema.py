@@ -6,10 +6,14 @@ from users.schema import AuthMutation, AuthQuery, SignupDetailsQuery
 from setting.schema import SiteSettingMutations, SiteSettingQueries
 from repository.schema import RepoQueries
 from repository.mutation import RepositoryMutations
-class Query(ProjectQueries, FilesQueries, AuthQuery , MeQuery, SiteSettingQueries, SignupDetailsQuery,RepoQueries, graphene.ObjectType):
+from legal.schema import LegalQueries
+from legal.mutation import LegalFileMutations
+
+
+class Query(ProjectQueries, FilesQueries, AuthQuery , MeQuery, SiteSettingQueries, SignupDetailsQuery,RepoQueries, LegalQueries, graphene.ObjectType):
     pass
 
-class Mutation(ProjectMutations, FilesMutations, AuthMutation, SiteSettingMutations,RepositoryMutations, graphene.ObjectType):
+class Mutation(ProjectMutations, FilesMutations, AuthMutation, SiteSettingMutations,RepositoryMutations, LegalFileMutations, graphene.ObjectType):
     pass  
 
 schema=graphene.Schema(query=Query,mutation=Mutation) 

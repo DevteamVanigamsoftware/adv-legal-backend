@@ -16,6 +16,8 @@ from django.conf import settings
 from django_tenants.utils import schema_context, connection as connect
 from repository.models import Repository
 from files.models import ProjectFile
+from legal.models import LegalCases, UserLegalCases
+
 # class ProjectsType(DjangoObjectType):
 #     class Meta:
 #         model= Projects
@@ -252,7 +254,7 @@ class CreateUser(graphene.Mutation):
         usr = ExtendUser.objects.create(email= input.email, username=input.username, role= input.role, first_name= input.firstname, last_name= input.lastname, is_active=input.active, is_staff=True)
         print("create user id to verify mail", usr.id )
         subject = 'Verify Your Email for Aavanam-Document-Viewer'
-        verification_link = f'http://localhost:3005/auth/verify-email/{input.email}/{usr.id}/{timestamp}/'  # Replace with your actual verification link
+        verification_link = f'http://192.168.0.105:3005/auth/verify-email/{input.email}/{usr.id}/{timestamp}/'  # Replace with your actual verification link
         button_text = 'Verify Email' 
         message = f"""
         <html>
@@ -276,10 +278,10 @@ class CreateUser(graphene.Mutation):
         print("send email")
         proj_ids = [Node.from_global_id(pro_id.get("project_id"))[1] for pro_id in vals]
         print("project_ids", proj_ids)
-        projectids = Projects.objects.filter(id__in=proj_ids)
+        projectids = LegalCases.objects.filter(id__in=proj_ids)
         print(projectids)
-        pro_user = [UserProject(user = usr, project = project) for project in projectids]
-        UserProject.objects.bulk_create(pro_user)
+        pro_user = [UserLegalCases(user = usr, project = project) for project in projectids]
+        UserLegalCases.objects.bulk_create(pro_user)
         usr.save()
         return CreateUser(users=usr)
 
